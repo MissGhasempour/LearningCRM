@@ -1,7 +1,6 @@
 ﻿using LearningCRM.Api.Contracts;
 using LearningCRM.Api.Data;
 using LearningCRM.Api.Models;
-using LearningCRM.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Data.SqlClient;
@@ -14,52 +13,17 @@ namespace LearningCRM.Api.Controllers
     [Route("api/customers")]
     public class CustomersControllers : ControllerBase
     {
-        /* private readonly List<Customer> _Cusotmers = new List<Customer>{ 
-             new Customer
-             {
-                 Id = 1,
-                 FullName = "علی رضایی",
-                 PhoneNumber = "09123456789",
-                 Email = null,
-                 IsActive = true
-             },
-             new Customer
-             {
-                 Id = 2,
-                 FullName = "سارا احمدی",
-                 PhoneNumber = "09121234567",
-                 Email = "sara@example.com",
-                 IsActive = true
-             }
-
-         };*/
-
-
-        private readonly CustomerStore _store;
-
-        /*  public CustomersControllers(CustomerStore store)
-          {
-              _store = store;
-          }
-        */
+        #region CustomerControllerDependencies
 
         private readonly AppDbContext _db;
 
         public CustomersControllers(AppDbContext db)
         {
             _db = db;
-            _store = new CustomerStore();
         }
 
-        /* [HttpGet]
-         public async Task <ActionResult<List<Customer>>> GetAllCustomers() 
-         {
-             var customers = await _db.Customers.AsNoTracking().OrderBy(customer => customer.Id).ToListAsync();
+        #endregion
 
-             return Ok(customers);
-         }*/
-
-        [Route("api/customers")]
         [HttpGet("{id:int}")]
         public async Task<ActionResult<Customer>> GetCustomerById(int id)
         {

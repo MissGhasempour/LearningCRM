@@ -39,21 +39,58 @@ namespace LearningCRM.Api.Controllers
             return StatusCode(201, new { user.Id, user.Email });
         }
 
+        #region LoginDebug
+
         [HttpPost("login")]
         public async Task<IActionResult> Login(AuthRequest request)
         {
-            var result = await signInManager.PasswordSignInAsync(request.Email.Trim(), 
-                request.Password,
-                isPersistent:false,
-                lockoutOnFailure: true);
+            var user = await userManager.FindByEmailAsync(
+              request.Email.Trim()
+            );
 
-            if (!result.Succeeded) 
+            if (user == null)
             {
-                return Unauthorized(new {message = "ورود ناموفق بود. ایمیل و رمز عبور را بررسی کنید." });
+                Console.WriteLine("DEBUG: User not found.");
+
+                return Unauthorized(new
+                {
+                    message = "ورود ناموفق بود."
+                });
             }
 
-            return Ok(new { message = "ورود موفق بود."});
+            var isPasswordValid = await userManager.CheckPasswordAsync(
+                user, request.Password
+            );
+
+            Console.WriteLine($"DEBUG: PasswordValid = {isPasswordValid}");
+
+            var result = await signInManager.PasswordSignInAsync(
+                user,
+                request.Password,
+                isPersistent: false,
+                lockoutOnFailure: true
+            );
+
+            Console.WriteLine($"DEBUG: Succeeded = {result.Succeeded}");
+            Console.WriteLine($"DEBUG: IsLockedOut = {result.IsLockedOut}");
+            Console.WriteLine($"DEBUG: IsNotAllowed = {result.IsNotAllowed}");
+            Console.WriteLine($"DEBUG: RequiresTwoFactor = {result.RequiresTwoFactor}");
+
+            if (!result.Succeeded)
+            {
+                return Unauthorized(new
+                {
+                    message = "ورود ناموفق بود."
+                });
+            }
+
+            return Ok(new
+            {
+                message = "ورود موفق بود."
+            });
         }
+
+        #endregion
 
         [Authorize]
         [HttpGet("me")]

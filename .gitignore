@@ -1,0 +1,40 @@
+# .NET Backend
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.dll
+*.pdb
+
+# React Frontend
+**/node_modules/
+**/dist/
+**/build/
+**/.vite/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Local configuration
+appsettings.Development.json
+appsettings.Local.json
+**/secrets.json
+
+# Database
+*.mdf
+*.ldf
+*.bak
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

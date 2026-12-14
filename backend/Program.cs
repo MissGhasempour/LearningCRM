@@ -1,30 +1,4 @@
-﻿/*var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
-
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();
-*/
-
-using LearningCRM.Api.Services;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using LearningCRM.Api.Data;
 using LearningCRM.Api.Infrastructure;
 using Microsoft.AspNetCore.Identity;
@@ -33,7 +7,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration.AddUserSecrets<Program>();
 builder.Services.AddControllers();
-builder.Services.AddSingleton<CustomerStore>();
+
 
 var connectionString = builder.Configuration
     .GetConnectionString("DefaultConnection");
@@ -69,7 +43,8 @@ builder.Services
         options.User.RequireUniqueEmail = true;
     }).AddRoles<IdentityRole>()
     .AddSignInManager()
-    .AddEntityFrameworkStores<AppDbContext>();
+    .AddEntityFrameworkStores<AppDbContext>()
+    .AddDefaultTokenProviders();
 
 builder.Services
     .AddAuthentication(IdentityConstants.ApplicationScheme)
@@ -86,25 +61,39 @@ app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();
 
-using (var scope = app.Services.CreateScope())
+#region DatabaseConnectionCheck
+
+if (app.Environment.IsDevelopment())
 {
+    using var scope = app.Services.CreateScope();
+
     var db = scope.ServiceProvider
         .GetRequiredService<AppDbContext>();
 
     try
     {
-        await db.Database.OpenConnectionAsync();
-
-        Console.WriteLine("success.");
-
-        await db.Database.CloseConnectionAsync();
+        if (await db.Database.CanConnectAsync())
+        {
+            app.Logger.LogInformation(
+                "Database connection successful."
+            );
+        }
+        else
+        {
+            app.Logger.LogWarning(
+                "Database connection failed."
+            );
+        }
     }
-    catch (Exception ex)
+    catch (Exception)
     {
-        Console.WriteLine("error : fail");
-        Console.WriteLine(ex.ToString());
+        app.Logger.LogError(
+            "An error occurred while connecting to the database."
+        );
     }
 }
+
+#endregion
 
 if (app.Environment.IsDevelopment())
 {
@@ -167,6 +156,7 @@ if (app.Environment.IsDevelopment())
         }
     }
 }
+
 app.MapControllers();
 
 app.Run();
