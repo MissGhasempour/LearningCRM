@@ -1,0 +1,15 @@
+.auth-panel {
+  width: min(100%, 460px);
+  margin: 3rem auto;
+}
+.auth-panel h1 { margin-bottom: 1.5rem; }
+.auth-panel .customer-form fieldset { display: flex; flex-direction: column; gap: 0.75rem; }
+.auth-panel .customer-form input:not([type="checkbox"]) { width: 100%; box-sizing: border-box; }
+.auth-panel .customer-form button { width: 100%; }
+.auth-checkbox { display: flex; align-items: center; gap: 0.5rem; }
+.auth-checkbox input[type="checkbox"] { width: auto; }
+.auth-hint { font-size: 0.85rem; margin: 0; }
+.auth-links { display: grid; gap: 0.75rem; margin-top: 1rem; }
+.auth-links p { margin: 0; }
+.auth-error { color: #a51f2b; }
+.auth-success { color: #187440; padding: 0.75rem; border: 1px solid #85c9a0; border-radius: 8px; background: #edf9f0; }

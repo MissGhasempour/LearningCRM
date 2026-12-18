@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Navigate, Outlet, useNavigate } from 'react-router'
+import { NavLink, Navigate, Outlet, useNavigate } from 'react-router'
 import { getCurrentUser, logout } from '../api/auth'
 
 type SessionUser = NonNullable<
@@ -69,6 +69,11 @@ function RequireAuth() {
 
   return (
     <>
+      <nav className="page-navigation" aria-label="صفحات اصلی">
+        <NavLink to="/dashboard" className={({ isActive }) => isActive ? 'active' : ''}>داشبورد</NavLink>
+        <NavLink to="/customers" className={({ isActive }) => isActive ? 'active' : ''}>مشتری‌ها</NavLink>
+        <NavLink to="/followups" className={({ isActive }) => isActive ? 'active' : ''}>همه پیگیری‌ها</NavLink>
+      </nav>
       <div>
         <span dir="ltr">{user.email}</span>{' '}
         <button
