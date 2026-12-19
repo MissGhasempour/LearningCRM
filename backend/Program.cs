@@ -2,6 +2,9 @@
 using LearningCRM.Api.Data;
 using LearningCRM.Api.Infrastructure;
 using Microsoft.AspNetCore.Identity;
+using LearningCRM.Application.Customers.Interfaces;
+using LearningCRM.Application.Customers.Services;
+using LearningCRM.Api.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -51,6 +54,16 @@ builder.Services
     .AddIdentityCookies();
 
 builder.Services.AddAuthorization();
+
+#region Customer Dependency Injection
+
+builder.Services.AddScoped<
+    ICustomerRepository, CustomerRepository>();
+
+builder.Services.AddScoped<
+    ICustomerService, CustomerService>();
+
+#endregion
 
 var app = builder.Build();
 

@@ -1,4 +1,4 @@
-﻿using LearningCRM.Api.Models;
+﻿using LearningCRM.Domain.Entities;
 
 namespace LearningCRM.Api.Services
 {

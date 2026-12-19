@@ -1,4 +1,4 @@
-﻿using LearningCRM.Api.Contracts;
+﻿using LearningCRM.Application.Customers.DTOs;
 using LearningCRM.Api.Data;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;

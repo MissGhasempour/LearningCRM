@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace LearningCRM.Api.Contracts;
-
+namespace LearningCRM.Application.Customers.DTOs
+{
 public class CreateCustomerRequest
 {
     [Required(ErrorMessage = "نام مشتری الزامی است.")]
@@ -21,4 +21,5 @@ public class CreateCustomerRequest
 
     [EmailAddress(ErrorMessage = "ایمیل معتبر نیست.")]
     public string? Email { get; set; }
+}
 }

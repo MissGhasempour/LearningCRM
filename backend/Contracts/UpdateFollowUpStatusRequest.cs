@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace LearningCRM.Api.Contracts;
+namespace LearningCRM.Application.Customers.DTOs;
 
 public class UpdateFollowUpStatusRequest
 {

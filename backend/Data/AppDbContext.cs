@@ -1,4 +1,4 @@
-﻿using LearningCRM.Api.Models;
+﻿using LearningCRM.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;

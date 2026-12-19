@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/LearningCRM.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/LearningCRM.Application/LearningCRM.Application.csproj" />
+    <Project Path="src/LearningCRM.Domain/LearningCRM.Domain.csproj" />
+    <Project Path="src/LearningCRM.Infrastructure/LearningCRM.Infrastructure.csproj" />
+  </Folder>
+</Solution>

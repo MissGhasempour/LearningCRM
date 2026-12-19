@@ -1,4 +1,4 @@
-﻿namespace LearningCRM.Api.Contracts;
+﻿namespace LearningCRM.Application.Customers.DTOs;
 
 public class FollowUpPageResponse
 {

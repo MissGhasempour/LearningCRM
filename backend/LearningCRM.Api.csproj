@@ -26,4 +26,11 @@
     <Folder Include="Services\" />
   </ItemGroup>
 
+ 
+
+  <ItemGroup>
+    <ProjectReference Include="..\src\LearningCRM.Domain\LearningCRM.Domain.csproj" />
+    <ProjectReference Include="..\src\LearningCRM.Application\LearningCRM.Application.csproj" />
+  </ItemGroup>
+
 </Project>
