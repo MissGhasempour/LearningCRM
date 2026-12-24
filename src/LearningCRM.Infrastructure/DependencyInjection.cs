@@ -1,0 +1,35 @@
+#region Infrastructure Dependency Injection
+using LearningCRM.Application.Customers.Interfaces;
+using LearningCRM.Infrastructure.Persistence;
+using LearningCRM.Infrastructure.Repositories;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace LearningCRM.Infrastructure;
+
+public static class DependencyInjection
+{
+    public static IServiceCollection AddInfrastructure(
+        this IServiceCollection services,
+        IConfiguration configuration,
+        string migrationsAssembly)
+    {
+        var connectionString = configuration.GetConnectionString("DefaultConnection");
+
+        if (string.IsNullOrWhiteSpace(connectionString))
+        {
+            throw new InvalidOperationException(
+                "رشته اتصال DefaultConnection تنظیم نشده است.");
+        }
+
+        services.AddDbContext<AppDbContext>(options =>
+            options.UseSqlServer(connectionString, sqlOptions =>
+                sqlOptions.MigrationsAssembly(migrationsAssembly)));
+
+        services.AddScoped<ICustomerRepository, CustomerRepository>();
+
+        return services;
+    }
+}
+#endregion

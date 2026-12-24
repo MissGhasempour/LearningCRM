@@ -1,11 +1,13 @@
 #region Customer Repository Implementation
-using LearningCRM.Api.Data;
+using LearningCRM.Infrastructure.Persistence;
 using LearningCRM.Application.Customers.Interfaces;
 using LearningCRM.Domain.Entities;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
-namespace LearningCRM.Api.Infrastructure.Repositories;
+
+
+namespace LearningCRM.Infrastructure.Repositories;
 
 // Transitional location: move together with AppDbContext in the Infrastructure phase.
 public sealed class CustomerRepository(AppDbContext db) : ICustomerRepository

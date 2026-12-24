@@ -1,10 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
-using LearningCRM.Api.Data;
+using Microsoft.EntityFrameworkCore;
+using LearningCRM.Infrastructure;
+using LearningCRM.Infrastructure.Persistence;
 using LearningCRM.Api.Infrastructure;
 using Microsoft.AspNetCore.Identity;
 using LearningCRM.Application.Customers.Interfaces;
 using LearningCRM.Application.Customers.Services;
-using LearningCRM.Api.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,19 +12,13 @@ builder.Configuration.AddUserSecrets<Program>();
 builder.Services.AddControllers();
 
 
-var connectionString = builder.Configuration
-    .GetConnectionString("DefaultConnection");
+#region Infrastructure Registration
 
-if (string.IsNullOrWhiteSpace(connectionString))
-{
-    throw new InvalidOperationException(
-        "رشته اتصال DefaultConnection تنظیم نشده است."
-    );
-}
+builder.Services.AddInfrastructure(
+    builder.Configuration,
+    typeof(Program).Assembly.GetName().Name!);
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(connectionString)
-);
+#endregion
 
 builder.Services.AddCors(options =>
 {
@@ -57,8 +51,6 @@ builder.Services.AddAuthorization();
 
 #region Customer Dependency Injection
 
-builder.Services.AddScoped<
-    ICustomerRepository, CustomerRepository>();
 
 builder.Services.AddScoped<
     ICustomerService, CustomerService>();

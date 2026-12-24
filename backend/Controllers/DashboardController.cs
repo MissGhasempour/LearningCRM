@@ -1,4 +1,4 @@
-﻿using LearningCRM.Api.Data;
+﻿using LearningCRM.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;

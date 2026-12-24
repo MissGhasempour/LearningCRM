@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 
-namespace LearningCRM.Api.Data;
+namespace LearningCRM.Infrastructure.Persistence;
 
 public class AppDbContext : IdentityDbContext<IdentityUser>
 {

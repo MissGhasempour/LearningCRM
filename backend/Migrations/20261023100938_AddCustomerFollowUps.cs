@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
+using LearningCRM.Infrastructure.Persistence;
 
 #nullable disable
 
