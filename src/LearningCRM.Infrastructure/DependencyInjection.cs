@@ -5,6 +5,7 @@ using LearningCRM.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using LearningCRM.Application.CustomerNotes.Interfaces;
 
 namespace LearningCRM.Infrastructure;
 
@@ -28,6 +29,11 @@ public static class DependencyInjection
                 sqlOptions.MigrationsAssembly(migrationsAssembly)));
 
         services.AddScoped<ICustomerRepository, CustomerRepository>();
+        #region Customer Note Repository Registration
+        services.AddScoped<
+        ICustomerNoteRepository,
+        CustomerNoteRepository>();
+        #endregion
 
         return services;
     }

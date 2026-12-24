@@ -1,8 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
-namespace LearningCRM.Application.Customers.DTOs;
+namespace LearningCRM.Application.CustomerNotes.DTOs;
 
-public class UpdateCustomerNoteRequest
+public class CreateCustomerNoteRequest
 {
     [Required(ErrorMessage = "متن یادداشت الزامی است.")]
     [StringLength(2000, ErrorMessage = "یادداشت حداکثر ۲۰۰۰ کاراکتر باشد.")]

@@ -1,10 +1,12 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using LearningCRM.Infrastructure;
 using LearningCRM.Infrastructure.Persistence;
 using LearningCRM.Api.Infrastructure;
 using Microsoft.AspNetCore.Identity;
 using LearningCRM.Application.Customers.Interfaces;
 using LearningCRM.Application.Customers.Services;
+using LearningCRM.Application.CustomerNotes.Interfaces;
+using LearningCRM.Application.CustomerNotes.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -50,12 +52,16 @@ builder.Services
 builder.Services.AddAuthorization();
 
 #region Customer Dependency Injection
-
-
 builder.Services.AddScoped<
     ICustomerService, CustomerService>();
-
 #endregion
+
+#region Customer Note Dependency Injection
+builder.Services.AddScoped<
+    ICustomerNoteService,
+    CustomerNoteService>();
+#endregion
+
 
 var app = builder.Build();
 
