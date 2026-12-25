@@ -8,6 +8,9 @@ using Microsoft.Extensions.DependencyInjection;
 using LearningCRM.Application.CustomerNotes.Interfaces;
 using LearningCRM.Application.CustomerFollowUps.Interfaces;
 using LearningCRM.Application.Dashboard.Interfaces;
+using LearningCRM.Application.Authentication.Interfaces;
+using LearningCRM.Infrastructure.Authentication;
+
 
 namespace LearningCRM.Infrastructure;
 
@@ -45,6 +48,14 @@ public static class DependencyInjection
 
         #region Dashboard Repository Registration
         services.AddScoped<IDashboardRepository, DashboardRepository>();
+        #endregion
+
+        #region Authentication Service Registration
+        services.AddScoped<IAuthService, IdentityAuthService>();
+    
+        services.AddScoped<
+        IPasswordRecoveryService,
+        IdentityPasswordRecoveryService>();
         #endregion
 
         return services;
