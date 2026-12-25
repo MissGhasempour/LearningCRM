@@ -7,6 +7,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using LearningCRM.Application.CustomerNotes.Interfaces;
 using LearningCRM.Application.CustomerFollowUps.Interfaces;
+using LearningCRM.Application.Dashboard.Interfaces;
 
 namespace LearningCRM.Infrastructure;
 
@@ -40,6 +41,10 @@ public static class DependencyInjection
         services.AddScoped<
         ICustomerFollowUpRepository,
         CustomerFollowUpRepository>();
+        #endregion
+
+        #region Dashboard Repository Registration
+        services.AddScoped<IDashboardRepository, DashboardRepository>();
         #endregion
 
         return services;

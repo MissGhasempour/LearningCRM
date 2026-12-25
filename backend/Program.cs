@@ -9,6 +9,9 @@ using LearningCRM.Application.CustomerNotes.Interfaces;
 using LearningCRM.Application.CustomerNotes.Services;
 using LearningCRM.Application.CustomerFollowUps.Interfaces;
 using LearningCRM.Application.CustomerFollowUps.Services;
+using LearningCRM.Application.Dashboard.Interfaces;
+using LearningCRM.Application.Dashboard.Services;
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -69,6 +72,16 @@ builder.Services.AddScoped<
     ICustomerFollowUpService,
     CustomerFollowUpService>();
 #endregion
+
+#region Dashboard Dependency Injection
+builder.Services.AddSingleton<TimeProvider>(
+    TimeProvider.System);
+
+builder.Services.AddScoped<
+    IDashboardService,
+    DashboardService>();
+#endregion
+
 
 var app = builder.Build();
 
