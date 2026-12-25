@@ -7,6 +7,8 @@ using LearningCRM.Application.Customers.Interfaces;
 using LearningCRM.Application.Customers.Services;
 using LearningCRM.Application.CustomerNotes.Interfaces;
 using LearningCRM.Application.CustomerNotes.Services;
+using LearningCRM.Application.CustomerFollowUps.Interfaces;
+using LearningCRM.Application.CustomerFollowUps.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -62,6 +64,11 @@ builder.Services.AddScoped<
     CustomerNoteService>();
 #endregion
 
+#region Customer Follow Up Dependency Injection
+builder.Services.AddScoped<
+    ICustomerFollowUpService,
+    CustomerFollowUpService>();
+#endregion
 
 var app = builder.Build();
 

@@ -1,6 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
-namespace LearningCRM.Application.Customers.DTOs;
+namespace LearningCRM.Application.CustomerFollowUps.DTOs;
 
 public class UpdateFollowUpStatusRequest
 {

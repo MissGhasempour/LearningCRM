@@ -1,8 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 
-namespace LearningCRM.Application.Customers.DTOs;
+namespace LearningCRM.Application.CustomerFollowUps.DTOs;
 
-public class UpdateCustomerFollowUpRequest
+public class CreateCustomerFollowUpRequest
 {
     [Required(ErrorMessage = "عنوان پیگیری الزامی است.")]
     [StringLength(200, ErrorMessage = "عنوان حداکثر ۲۰۰ کاراکتر باشد.")]

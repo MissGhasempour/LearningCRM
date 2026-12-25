@@ -1,4 +1,4 @@
-﻿namespace LearningCRM.Application.Customers.DTOs
+namespace LearningCRM.Application.CustomerFollowUps.DTOs
 {
     public class FollowUpListItemResponse
     {

@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using LearningCRM.Application.CustomerNotes.Interfaces;
+using LearningCRM.Application.CustomerFollowUps.Interfaces;
 
 namespace LearningCRM.Infrastructure;
 
@@ -33,6 +34,12 @@ public static class DependencyInjection
         services.AddScoped<
         ICustomerNoteRepository,
         CustomerNoteRepository>();
+        #endregion
+
+        #region Customer Follow Up Repository Registration
+        services.AddScoped<
+        ICustomerFollowUpRepository,
+        CustomerFollowUpRepository>();
         #endregion
 
         return services;
